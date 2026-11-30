@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0",
+  "analysisId": "analysis-307d0d38ecd9d3cd762351f9",
+  "sha256": {
+    "report.json": "aa5fc802545f61ed046dd0e4c9c126e843e444370bd6bcca31b595a4f645e189",
+    "index.html": "67e512fe2086171c6e46dd2963458375e692422c4df9f391346862ba00881b61",
+    "audit.jsonl": "cad8ba00523e193ec9fab92c3288d6758efe9c14835460328fe960446f716c9b"
+  }
+}

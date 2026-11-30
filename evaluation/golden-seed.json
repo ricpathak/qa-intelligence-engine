@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0", "datasetId": "synthetic-seed-v1", "purpose": "Plumbing checks only; not production accuracy evidence",
+  "cases": [
+    { "id": "auth", "message": "HTTP 401 unauthorized", "tags": ["@login"], "category": "authentication", "reviewRequired": false },
+    { "id": "forbidden", "message": "HTTP 403 forbidden", "tags": ["@login"], "category": "authentication", "reviewRequired": false },
+    { "id": "locator", "message": "locator.click: Timeout exceeded", "tags": ["@servicing"], "category": "locator", "reviewRequired": false },
+    { "id": "strict-locator", "message": "locator: strict mode violation", "tags": ["@servicing"], "category": "locator", "reviewRequired": false },
+    { "id": "service", "message": "HTTP 503 unavailable", "tags": ["@claims"], "category": "network", "reviewRequired": true },
+    { "id": "connection", "message": "ECONNREFUSED", "tags": ["@servicing"], "category": "network", "reviewRequired": false },
+    { "id": "assertion", "message": "AssertionError: amount mismatch", "tags": ["@claims"], "category": "assertion", "reviewRequired": true },
+    { "id": "data", "message": "QIE_TEST_DATA_MISSING", "tags": ["@servicing"], "category": "test-data", "reviewRequired": false },
+    { "id": "timeout", "message": "Test timeout of 30000ms exceeded", "tags": ["@servicing"], "category": "timeout", "reviewRequired": false },
+    { "id": "environment", "message": "Executable doesn't exist", "tags": ["@servicing"], "category": "environment", "reviewRequired": false },
+    { "id": "unknown", "message": "Unrecognized response", "tags": ["@servicing"], "category": "unknown", "reviewRequired": true },
+    { "id": "conflict", "message": "HTTP 401 and HTTP 503", "tags": ["@login"], "category": "authentication", "reviewRequired": true }
+  ]
+}

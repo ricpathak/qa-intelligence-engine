@@ -1,0 +1,6 @@
+{
+  "suites": [{ "title": "claims.spec.ts", "specs": [{ "id": "pw-001", "file": "tests/claims.spec.ts", "title": "Claim submission", "tags": ["@claims"], "tests": [{ "projectName": "chromium", "expectedStatus": "passed", "results": [
+    { "retry": 0, "status": "failed", "duration": 100, "errors": [{ "message": "HTTP 503 upstream unavailable" }], "attachments": [{ "name": "trace", "path": "private/trace.zip" }] },
+    { "retry": 1, "status": "passed", "duration": 80 }
+  ] }] }] }], "errors": []
+}

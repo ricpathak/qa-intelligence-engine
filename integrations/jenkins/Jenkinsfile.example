@@ -1,0 +1,35 @@
+// Scripted pipeline template. Assumes Node 24+, Linux agent, app checkout in app/
+// and this repository in qie/. Adapt existing checkout/authentication commands.
+// Validate the template in your Jenkins instance before adoption.
+node('linux') {
+    int applicationExit = 0
+    int qieExit = 0
+    try {
+        stage('Application tests') {
+            dir('app') {
+                // Configure the existing framework to emit test-results.json.
+                applicationExit = sh(returnStatus: true, script: 'npm test')
+            }
+        }
+    } finally {
+        stage('Failure intelligence') {
+            dir('qie') {
+                // Native TypeScript execution needs no runtime npm install.
+                // BUILD_NUMBER supplies a unique destination within this workspace.
+                qieExit = sh(returnStatus: true, script: '''
+                    node src/cli.ts analyze --format playwright \
+                      --input ../app/test-results.json --config qie.config.json \
+                      --run-id "$BUILD_TAG" --environment qa \
+                      --out ".qie/build-$BUILD_NUMBER"
+                ''')
+                archiveArtifacts artifacts: ".qie/build-${env.BUILD_NUMBER}/*", allowEmptyArchive: true
+            }
+        }
+    }
+    if (applicationExit != 0) {
+        error("Application tests failed (exit ${applicationExit}); QIE exit ${qieExit}")
+    }
+    if (qieExit != 0) {
+        unstable("QIE did not complete (exit ${qieExit}); application tests returned zero")
+    }
+}

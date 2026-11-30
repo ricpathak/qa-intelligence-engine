@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-b4eBgdWoqF9qrGGeJrA2T11GWXjMBmvCOsKmIUmXL+I='; base-uri 'none'; form-action 'none'">
+<title>QIE · synthetic-demo-001</title><style>:root{font-family:Segoe UI,Arial,sans-serif;color:#173049;background:#eef3f8}*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:32px 24px}header{padding:30px;background:#112d46;color:white;border-radius:14px}h1{font-size:32px;margin:8px 0}h2{margin-top:30px}.eyebrow{font-size:12px;letter-spacing:2px;color:#86dccf}.muted{font-size:14px;color:#52677d}header .muted{color:#c7d9e9}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0}.metric,.card{background:white;border:1px solid #d9e3ed;border-radius:12px;padding:20px}.metric strong{display:block;font-size:30px;color:#176c67}.metric span{font-size:13px}.banner{background:#fff3cf;border-left:4px solid #ab7800;padding:14px}.card{margin:12px 0}.pill{display:inline-block;background:#e4edf7;padding:5px 10px;border-radius:16px;font-size:12px;margin:2px}.critical{background:#fce2e5;color:#882232}.high{background:#fff0d0;color:#7b5700}details{border-top:1px solid #e0e6ed;padding-top:12px;margin-top:12px}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f2f5f8;padding:14px;border-radius:8px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #e1e7ee;vertical-align:top;font-size:14px}th{width:165px}code{overflow-wrap:anywhere}footer{font-size:12px;color:#52677d;margin-top:25px}</style></head><body><main>
+<header><div class="eyebrow">QA INTELLIGENCE ENGINE / PHASE 1</div><h1>Failure intelligence</h1><div class="muted">synthetic-demo-001 · qa · custom-bdd-pom<br>2026-11-30T13:15:40.338Z</div></header>
+<div class="metrics"><div class="metric"><strong>7</strong><span>Logical tests</span></div><div class="metric"><strong>5</strong><span>Failure attempts</span></div><div class="metric"><strong>4</strong><span>Signature clusters</span></div><div class="metric"><strong>1</strong><span>Recovered tests</span></div><div class="metric"><strong>3</strong><span>Critical findings</span></div><div class="metric"><strong>4</strong><span>Review required</span></div></div>
+<div class="banner">Categories and clusters are investigation hypotheses. Critical findings require human review. Business exposure is derived from metadata.</div>
+<h2>Investigation queue</h2><p class="muted">Expand a finding to inspect its evidence. Similar signatures do not prove a shared root cause.</p>
+<section class="card"><span class="pill medium">medium</span><span class="pill ">unknown</span><span class="pill ">Unvalidated</span><h3>1 tests · 1 failure attempts</h3><div class="muted">Owner: Unmapped · cluster-2063fec8dcffa79556e250ba</div><details><summary>Unrecognized failure for [EMAIL] · attempt 0</summary>
+<table><tr><th>Finding</th><td><code>finding-233d1dcc4ff42a9706ad8ae3</code></td></tr><tr><th>Location</th><td>tests/unmapped.spec.ts · default</td></tr>
+<tr><th>Suspected category</th><td>unknown · rule strength 0 (not probability)</td></tr>
+<tr><th>Rule evidence</th><td>None<br>No deterministic rule matched. Additional investigation is required.</td></tr>
+<tr><th>Potential exposure</th><td>Unmapped<br></td></tr>
+<tr><th>Human review</th><td>Pending · required: unknown-classification, ownership-unmapped</td></tr></table>
+<pre>Unrecognized response for [EMAIL] at [URL]</pre></details></section><section class="card"><span class="pill high">high</span><span class="pill ">locator</span><span class="pill ">Unvalidated</span><h3>1 tests · 1 failure attempts</h3><div class="muted">Owner: Servicing Engineering · cluster-9f1e16d0ce893d7fcd3f8db2</div><details><summary>Update policy address · attempt 0 · passed on retry</summary>
+<table><tr><th>Finding</th><td><code>finding-1f035fa3ed93ae24c84de464</code></td></tr><tr><th>Location</th><td>tests/servicing.spec.ts · chromium</td></tr>
+<tr><th>Suspected category</th><td>locator · rule strength 0.85 (not probability)</td></tr>
+<tr><th>Rule evidence</th><td>locator-resolution<br>Locator resolution failed; inspect DOM state and application behavior.</td></tr>
+<tr><th>Potential exposure</th><td>Policy servicing<br>@servicing: Illustrative customer policy change journey.</td></tr>
+<tr><th>Human review</th><td>Pending · provisional finding</td></tr></table>
+<pre>locator.click: Timeout 30000ms exceeded for Save button</pre></details></section><section class="card"><span class="pill critical">critical</span><span class="pill ">assertion</span><span class="pill ">Unvalidated</span><h3>1 tests · 1 failure attempts</h3><div class="muted">Owner: Claims Engineering · cluster-c7b22bcd78953d8fa32aa30b</div><details><summary>Check claim benefit · attempt 0</summary>
+<table><tr><th>Finding</th><td><code>finding-5f60c50c067009cb37cc8a0f</code></td></tr><tr><th>Location</th><td>tests/claims.spec.ts · chromium</td></tr>
+<tr><th>Suspected category</th><td>assertion · rule strength 0.8 (not probability)</td></tr>
+<tr><th>Rule evidence</th><td>assertion-mismatch<br>Assertion mismatch observed; check specification, data and application behavior.</td></tr>
+<tr><th>Potential exposure</th><td>Health claim assessment<br>@claims: Illustrative critical journey; actual business impact requires review.</td></tr>
+<tr><th>Human review</th><td>Pending · required: critical-business-exposure</td></tr></table>
+<pre>expect(received).toBe(expected): Expected 50000 Received 0</pre></details></section><section class="card"><span class="pill critical">critical</span><span class="pill ">network</span><span class="pill ">Unvalidated</span><h3>2 tests · 2 failure attempts</h3><div class="muted">Owner: Claims Engineering · cluster-d4bb57033cb130eb5857ce20</div><details><summary>Review claim evidence · attempt 0</summary>
+<table><tr><th>Finding</th><td><code>finding-5d0399bc8e8202e573f47d8a</code></td></tr><tr><th>Location</th><td>tests/claims.spec.ts · chromium</td></tr>
+<tr><th>Suspected category</th><td>network · rule strength 0.85 (not probability)</td></tr>
+<tr><th>Rule evidence</th><td>network-service<br>Network or upstream service failure indicators observed; confirm environment and backend state.</td></tr>
+<tr><th>Potential exposure</th><td>Health claim assessment<br>@claims: Illustrative critical journey; actual business impact requires review.</td></tr>
+<tr><th>Human review</th><td>Pending · required: critical-business-exposure</td></tr></table>
+<pre>HTTP 503 upstream unavailable request=[UUID]</pre><pre>Error: HTTP 503
+    at ClaimsPage.submit (pages/claims.page.ts:55:9)</pre></details><details><summary>Submit health claim · attempt 0</summary>
+<table><tr><th>Finding</th><td><code>finding-dcf1512c2e05af652545f21a</code></td></tr><tr><th>Location</th><td>tests/claims.spec.ts · chromium</td></tr>
+<tr><th>Suspected category</th><td>network · rule strength 0.85 (not probability)</td></tr>
+<tr><th>Rule evidence</th><td>network-service<br>Network or upstream service failure indicators observed; confirm environment and backend state.</td></tr>
+<tr><th>Potential exposure</th><td>Health claim assessment<br>@claims: Illustrative critical journey; actual business impact requires review.</td></tr>
+<tr><th>Human review</th><td>Pending · required: critical-business-exposure</td></tr></table>
+<pre>HTTP 503 upstream unavailable request=[UUID]</pre><pre>Error: HTTP 503
+    at ClaimsPage.submit (pages/claims.page.ts:41:8)</pre><pre>[SENSITIVE_HEADER]
+customer=[REDACTED] policy=[REDACTED]</pre></details></section>
+<h2>Evidence handling</h2><section class="card">11 text redactions · 0 truncated fields · binaries excluded<ul><li>Categories describe symptoms; root causes and business exposure remain unvalidated.</li><li>All findings are provisional. Critical findings require human review before downstream action.</li><li>Text masking is a baseline; validate organization-specific PII policies before sensitive use.</li><li>Binary attachments, screenshots, traces and network payloads were excluded.</li><li>Counts refer only to supplied evidence. Completed analysis does not indicate a passing test run.</li></ul></section>
+<footer>analysis-307d0d38ecd9d3cd762351f9 · engine 0.1.0<br>Final unexpected tests: 4. Expected failure attempts: 1. Skipped tests: 0.</footer></main></body></html>

@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "1.0",
+  "engineVersion": "0.1.0",
+  "analysisId": "analysis-307d0d38ecd9d3cd762351f9",
+  "generatedAt": "2026-11-30T13:15:40.338Z",
+  "configDigest": "93c7cfb846233a7d13a0d2db70d491478b6fa6e352b416f1bfe072096d8f8600",
+  "run": {
+    "schemaVersion": "1.0",
+    "runId": "synthetic-demo-001",
+    "framework": "custom-bdd-pom",
+    "environment": "qa"
+  },
+  "summary": {
+    "logicalTests": 7,
+    "attempts": 8,
+    "failureAttempts": 5,
+    "testsWithFailures": 5,
+    "recoveredTests": 1,
+    "finalUnexpectedTests": 4,
+    "skippedTests": 0,
+    "clusters": 4,
+    "expectedFailureAttempts": 1,
+    "unknownFindings": 1,
+    "criticalFindings": 3,
+    "reviewRequiredFindings": 4
+  },
+  "findings": [
+    {
+      "id": "finding-1f035fa3ed93ae24c84de464",
+      "testKey": "614424a36ece99f2ef8e7c5d4bcdc0bdb1af783513c52abc440dfbde7b9f6726",
+      "sourceTestId": "source-18cfdbb35ea0db92ee8dfa2094a95445ff8c84dfc0f3b44cbe302641bad79440",
+      "project": "chromium",
+      "file": "tests/servicing.spec.ts",
+      "title": "Update policy address",
+      "tags": [
+        "@servicing"
+      ],
+      "attempt": 0,
+      "observedStatus": "timedOut",
+      "message": "locator.click: Timeout 30000ms exceeded for Save button",
+      "stack": "",
+      "logs": [],
+      "recoveredOnRetry": true,
+      "classification": {
+        "category": "locator",
+        "strength": 0.85,
+        "matchedRuleIds": [
+          "locator-resolution"
+        ],
+        "conflicting": false,
+        "explanation": "Locator resolution failed; inspect DOM state and application behavior.",
+        "status": "suspected"
+      },
+      "impact": {
+        "severity": "high",
+        "owners": [
+          "Servicing Engineering"
+        ],
+        "components": [
+          "policy-servicing"
+        ],
+        "journeys": [
+          "Policy servicing"
+        ],
+        "basis": [
+          "@servicing: Illustrative customer policy change journey."
+        ],
+        "mappingStatus": "mapped",
+        "assessment": "potential-exposure"
+      },
+      "review": {
+        "state": "pending",
+        "required": false,
+        "reasons": []
+      },
+      "fingerprint": "v1:9f1e16d0ce893d7fcd3f8db2d87a61337d23961d937b365bee3588c94ed088e6"
+    },
+    {
+      "id": "finding-dcf1512c2e05af652545f21a",
+      "testKey": "8d1306c0af947cf3a10bf8f9146833e7ebfdf31be8d89fa3103db807ee1b60a4",
+      "sourceTestId": "source-858499c5d447bfd06660502fffb9daed7eb39abd997186c27da6828c7b2f0950",
+      "project": "chromium",
+      "file": "tests/claims.spec.ts",
+      "title": "Submit health claim",
+      "tags": [
+        "@claims"
+      ],
+      "attempt": 0,
+      "observedStatus": "failed",
+      "message": "HTTP 503 upstream unavailable request=[UUID]",
+      "stack": "Error: HTTP 503\n    at ClaimsPage.submit (pages/claims.page.ts:41:8)",
+      "logs": [
+        "[SENSITIVE_HEADER]",
+        "customer=[REDACTED] policy=[REDACTED]"
+      ],
+      "recoveredOnRetry": false,
+      "classification": {
+        "category": "network",
+        "strength": 0.85,
+        "matchedRuleIds": [
+          "network-service"
+        ],
+        "conflicting": false,
+        "explanation": "Network or upstream service failure indicators observed; confirm environment and backend state.",
+        "status": "suspected"
+      },
+      "impact": {
+        "severity": "critical",
+        "owners": [
+          "Claims Engineering"
+        ],
+        "components": [
+          "claims-assessment"
+        ],
+        "journeys": [
+          "Health claim assessment"
+        ],
+        "basis": [
+          "@claims: Illustrative critical journey; actual business impact requires review."
+        ],
+        "mappingStatus": "mapped",
+        "assessment": "potential-exposure"
+      },
+      "review": {
+        "state": "pending",
+        "required": true,
+        "reasons": [
+          "critical-business-exposure"
+        ]
+      },
+      "fingerprint": "v1:d4bb57033cb130eb5857ce20286cb706141fd3382741a2408f3f8011e29ddc4b"
+    },
+    {
+      "id": "finding-5f60c50c067009cb37cc8a0f",
+      "testKey": "a9de53f284b69a2a11ee281ea0e0b3051f365d9919c2f0cad37d2a89b1e3277b",
+      "sourceTestId": "source-7b09e83f1888bdcfd4d13c112e4b74a85668de02a330bb77622b9985e75d66c7",
+      "project": "chromium",
+      "file": "tests/claims.spec.ts",
+      "title": "Check claim benefit",
+      "tags": [
+        "@claims"
+      ],
+      "attempt": 0,
+      "observedStatus": "failed",
+      "message": "expect(received).toBe(expected): Expected 50000 Received 0",
+      "stack": "",
+      "logs": [],
+      "recoveredOnRetry": false,
+      "classification": {
+        "category": "assertion",
+        "strength": 0.8,
+        "matchedRuleIds": [
+          "assertion-mismatch"
+        ],
+        "conflicting": false,
+        "explanation": "Assertion mismatch observed; check specification, data and application behavior.",
+        "status": "suspected"
+      },
+      "impact": {
+        "severity": "critical",
+        "owners": [
+          "Claims Engineering"
+        ],
+        "components": [
+          "claims-assessment"
+        ],
+        "journeys": [
+          "Health claim assessment"
+        ],
+        "basis": [
+          "@claims: Illustrative critical journey; actual business impact requires review."
+        ],
+        "mappingStatus": "mapped",
+        "assessment": "potential-exposure"
+      },
+      "review": {
+        "state": "pending",
+        "required": true,
+        "reasons": [
+          "critical-business-exposure"
+        ]
+      },
+      "fingerprint": "v1:c7b22bcd78953d8fa32aa30b42e9b5b6cdd68ee73cb9e1c2e12f6d1893344385"
+    },
+    {
+      "id": "finding-233d1dcc4ff42a9706ad8ae3",
+      "testKey": "bc76ac4378d7250b655c2329a4cc90acb52c05b1cf4d21bde1e98377ad62a23f",
+      "sourceTestId": "source-e6899f20333615678c1c310ba36ac79b719d02539c16e1414a5862dd5ee89121",
+      "project": "default",
+      "file": "tests/unmapped.spec.ts",
+      "title": "Unrecognized failure for [EMAIL]",
+      "tags": [],
+      "attempt": 0,
+      "observedStatus": "failed",
+      "message": "Unrecognized response for [EMAIL] at [URL]",
+      "stack": "",
+      "logs": [],
+      "recoveredOnRetry": false,
+      "classification": {
+        "category": "unknown",
+        "strength": 0,
+        "matchedRuleIds": [],
+        "conflicting": false,
+        "explanation": "No deterministic rule matched. Additional investigation is required.",
+        "status": "suspected"
+      },
+      "impact": {
+        "severity": "medium",
+        "owners": [],
+        "components": [],
+        "journeys": [],
+        "basis": [],
+        "mappingStatus": "unmapped",
+        "assessment": "potential-exposure"
+      },
+      "review": {
+        "state": "pending",
+        "required": true,
+        "reasons": [
+          "unknown-classification",
+          "ownership-unmapped"
+        ]
+      },
+      "fingerprint": "v1:2063fec8dcffa79556e250ba104d6bab524258cfb8585008ac09581d559cda6d"
+    },
+    {
+      "id": "finding-5d0399bc8e8202e573f47d8a",
+      "testKey": "d3415d1cd9bc92a2692dd5b330caac1ccb7f1750e67e7cd50011e81ff3e29038",
+      "sourceTestId": "source-a679092de9d8a785b6e33347b8b51a3b344367dfcb1df3b6fae2b51362851620",
+      "project": "chromium",
+      "file": "tests/claims.spec.ts",
+      "title": "Review claim evidence",
+      "tags": [
+        "@claims"
+      ],
+      "attempt": 0,
+      "observedStatus": "failed",
+      "message": "HTTP 503 upstream unavailable request=[UUID]",
+      "stack": "Error: HTTP 503\n    at ClaimsPage.submit (pages/claims.page.ts:55:9)",
+      "logs": [],
+      "recoveredOnRetry": false,
+      "classification": {
+        "category": "network",
+        "strength": 0.85,
+        "matchedRuleIds": [
+          "network-service"
+        ],
+        "conflicting": false,
+        "explanation": "Network or upstream service failure indicators observed; confirm environment and backend state.",
+        "status": "suspected"
+      },
+      "impact": {
+        "severity": "critical",
+        "owners": [
+          "Claims Engineering"
+        ],
+        "components": [
+          "claims-assessment"
+        ],
+        "journeys": [
+          "Health claim assessment"
+        ],
+        "basis": [
+          "@claims: Illustrative critical journey; actual business impact requires review."
+        ],
+        "mappingStatus": "mapped",
+        "assessment": "potential-exposure"
+      },
+      "review": {
+        "state": "pending",
+        "required": true,
+        "reasons": [
+          "critical-business-exposure"
+        ]
+      },
+      "fingerprint": "v1:d4bb57033cb130eb5857ce20286cb706141fd3382741a2408f3f8011e29ddc4b"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "cluster-2063fec8dcffa79556e250ba",
+      "fingerprintVersion": "v1",
+      "fingerprint": "v1:2063fec8dcffa79556e250ba104d6bab524258cfb8585008ac09581d559cda6d",
+      "findingIds": [
+        "finding-233d1dcc4ff42a9706ad8ae3"
+      ],
+      "testKeys": [
+        "bc76ac4378d7250b655c2329a4cc90acb52c05b1cf4d21bde1e98377ad62a23f"
+      ],
+      "category": "unknown",
+      "severity": "medium",
+      "owners": [],
+      "hypothesisStatus": "unvalidated"
+    },
+    {
+      "id": "cluster-9f1e16d0ce893d7fcd3f8db2",
+      "fingerprintVersion": "v1",
+      "fingerprint": "v1:9f1e16d0ce893d7fcd3f8db2d87a61337d23961d937b365bee3588c94ed088e6",
+      "findingIds": [
+        "finding-1f035fa3ed93ae24c84de464"
+      ],
+      "testKeys": [
+        "614424a36ece99f2ef8e7c5d4bcdc0bdb1af783513c52abc440dfbde7b9f6726"
+      ],
+      "category": "locator",
+      "severity": "high",
+      "owners": [
+        "Servicing Engineering"
+      ],
+      "hypothesisStatus": "unvalidated"
+    },
+    {
+      "id": "cluster-c7b22bcd78953d8fa32aa30b",
+      "fingerprintVersion": "v1",
+      "fingerprint": "v1:c7b22bcd78953d8fa32aa30b42e9b5b6cdd68ee73cb9e1c2e12f6d1893344385",
+      "findingIds": [
+        "finding-5f60c50c067009cb37cc8a0f"
+      ],
+      "testKeys": [
+        "a9de53f284b69a2a11ee281ea0e0b3051f365d9919c2f0cad37d2a89b1e3277b"
+      ],
+      "category": "assertion",
+      "severity": "critical",
+      "owners": [
+        "Claims Engineering"
+      ],
+      "hypothesisStatus": "unvalidated"
+    },
+    {
+      "id": "cluster-d4bb57033cb130eb5857ce20",
+      "fingerprintVersion": "v1",
+      "fingerprint": "v1:d4bb57033cb130eb5857ce20286cb706141fd3382741a2408f3f8011e29ddc4b",
+      "findingIds": [
+        "finding-5d0399bc8e8202e573f47d8a",
+        "finding-dcf1512c2e05af652545f21a"
+      ],
+      "testKeys": [
+        "8d1306c0af947cf3a10bf8f9146833e7ebfdf31be8d89fa3103db807ee1b60a4",
+        "d3415d1cd9bc92a2692dd5b330caac1ccb7f1750e67e7cd50011e81ff3e29038"
+      ],
+      "category": "network",
+      "severity": "critical",
+      "owners": [
+        "Claims Engineering"
+      ],
+      "hypothesisStatus": "unvalidated"
+    }
+  ],
+  "privacy": {
+    "policyVersion": "v1",
+    "redactions": 11,
+    "truncations": 0,
+    "binaryAttachments": "excluded"
+  },
+  "warnings": [
+    "Categories describe symptoms; root causes and business exposure remain unvalidated.",
+    "All findings are provisional. Critical findings require human review before downstream action.",
+    "Text masking is a baseline; validate organization-specific PII policies before sensitive use.",
+    "Binary attachments, screenshots, traces and network payloads were excluded.",
+    "Counts refer only to supplied evidence. Completed analysis does not indicate a passing test run."
+  ]
+}

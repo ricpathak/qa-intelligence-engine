@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "runId": {
+      "type": "string",
+      "maxLength": 1000,
+      "minLength": 1
+    },
+    "framework": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1
+    },
+    "environment": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sourceTestId": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1
+          },
+          "project": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0,
+            "default": "default"
+          },
+          "file": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 0
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 1000,
+              "minLength": 0
+            },
+            "maxItems": 100,
+            "default": []
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "default": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "failed",
+              "timedOut",
+              "skipped",
+              "interrupted"
+            ]
+          },
+          "expectedStatus": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "failed",
+              "skipped"
+            ],
+            "default": "passed"
+          },
+          "durationMs": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "maxLength": 100000,
+                "minLength": 0
+              },
+              "stack": {
+                "type": "string",
+                "maxLength": 100000,
+                "minLength": 0,
+                "default": ""
+              }
+            },
+            "required": [
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "logs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 100000,
+              "minLength": 0
+            },
+            "maxItems": 200,
+            "default": []
+          }
+        },
+        "required": [
+          "sourceTestId",
+          "file",
+          "title",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100000
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "runId",
+    "framework",
+    "environment",
+    "attempts"
+  ],
+  "additionalProperties": false
+}

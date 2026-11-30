@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "privacy": {
+      "type": "object",
+      "properties": {
+        "literals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1
+          },
+          "maxItems": 200,
+          "default": []
+        },
+        "maxTextLength": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 20000,
+          "default": 8000
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "default": {}
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "authentication",
+              "locator",
+              "assertion",
+              "network",
+              "timeout",
+              "test-data",
+              "environment"
+            ]
+          },
+          "strength": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "explanation": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1
+          },
+          "all": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "enum": [
+                    "message",
+                    "stack",
+                    "logs",
+                    "title",
+                    "tags"
+                  ]
+                },
+                "contains": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "field",
+                "contains"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20,
+            "default": []
+          },
+          "any": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "enum": [
+                    "message",
+                    "stack",
+                    "logs",
+                    "title",
+                    "tags"
+                  ]
+                },
+                "contains": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "field",
+                "contains"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20,
+            "default": []
+          }
+        },
+        "required": [
+          "id",
+          "priority",
+          "category",
+          "strength",
+          "explanation"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 200
+    },
+    "ownership": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tag": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "component": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "journey": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "tag",
+          "component",
+          "owner",
+          "journey",
+          "severity",
+          "rationale"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 500,
+      "default": []
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "rules"
+  ],
+  "additionalProperties": false
+}

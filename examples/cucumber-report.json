@@ -1,0 +1,7 @@
+[
+  { "uri": "features/claims.feature", "name": "Health claims", "tags": [{ "name": "@claims" }], "elements": [
+    { "id": "claims;submit", "name": "Submit claim", "line": 5, "type": "scenario", "steps": [
+      { "name": "the claim is submitted", "result": { "status": "failed", "duration": 100000000, "error_message": "HTTP 503 upstream unavailable" } }
+    ] }
+  ] }
+]

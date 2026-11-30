@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "privacy": { "literals": ["DEMO-CUSTOMER", "DEMO-POLICY-123"], "maxTextLength": 8000 },
+  "rules": [
+    { "id": "auth-denied", "priority": 10, "category": "authentication", "strength": 0.9, "explanation": "Authentication rejection indicators observed; validate identity and service evidence.", "any": [{ "field": "message", "contains": "HTTP 401" }, { "field": "message", "contains": "HTTP 403" }, { "field": "message", "contains": "invalid_grant" }] },
+    { "id": "locator-resolution", "priority": 20, "category": "locator", "strength": 0.85, "explanation": "Locator resolution failed; inspect DOM state and application behavior.", "all": [{ "field": "message", "contains": "locator" }], "any": [{ "field": "message", "contains": "timeout" }, { "field": "message", "contains": "strict mode violation" }, { "field": "message", "contains": "not found" }] },
+    { "id": "network-service", "priority": 30, "category": "network", "strength": 0.85, "explanation": "Network or upstream service failure indicators observed; confirm environment and backend state.", "any": [{ "field": "message", "contains": "ECONNREFUSED" }, { "field": "message", "contains": "ENOTFOUND" }, { "field": "message", "contains": "HTTP 503" }, { "field": "message", "contains": "HTTP 502" }] },
+    { "id": "assertion-mismatch", "priority": 40, "category": "assertion", "strength": 0.8, "explanation": "Assertion mismatch observed; check specification, data and application behavior.", "any": [{ "field": "message", "contains": "expect(" }, { "field": "message", "contains": "AssertionError" }] },
+    { "id": "data-missing", "priority": 50, "category": "test-data", "strength": 0.8, "explanation": "Explicit missing test data indicator observed; validate source freshness and eligibility.", "any": [{ "field": "message", "contains": "QIE_TEST_DATA_MISSING" }] },
+    { "id": "runner-environment", "priority": 60, "category": "environment", "strength": 0.9, "explanation": "Runner provisioning indicator observed; inspect agent dependencies and resources.", "any": [{ "field": "message", "contains": "Executable doesn't exist" }, { "field": "message", "contains": "ENOSPC" }] },
+    { "id": "test-time-budget", "priority": 90, "category": "timeout", "strength": 0.6, "explanation": "Test time budget exceeded; further investigation is required.", "all": [{ "field": "message", "contains": "Test timeout of" }] }
+  ],
+  "ownership": [
+    { "tag": "@claims", "component": "claims-assessment", "owner": "Claims Engineering", "journey": "Health claim assessment", "severity": "critical", "rationale": "Illustrative critical journey; actual business impact requires review." },
+    { "tag": "@servicing", "component": "policy-servicing", "owner": "Servicing Engineering", "journey": "Policy servicing", "severity": "high", "rationale": "Illustrative customer policy change journey." },
+    { "tag": "@login", "component": "identity", "owner": "Identity Engineering", "journey": "Customer sign-in", "severity": "high", "rationale": "Illustrative access journey." }
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules/
+.qie/
+dist/
+coverage/
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
+*.log
+test-results/
+playwright-report/
