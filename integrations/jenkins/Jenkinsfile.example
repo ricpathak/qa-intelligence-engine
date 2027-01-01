@@ -1,35 +1,110 @@
-// Scripted pipeline template. Assumes Node 24+, Linux agent, app checkout in app/
-// and this repository in qie/. Adapt existing checkout/authentication commands.
-// Validate the template in your Jenkins instance before adoption.
+// Scripted pipeline example: Node 24+, Linux agent, Pipeline Utility Steps plugin
+// (readJSON/writeJSON), app checkout in app/, QIE checkout in qie/.
+// Configure QIE_HISTORY_DB as an absolute persistent, access-controlled local path,
+// QIE_APPROVERS as your authorized Jenkins users/group (comma-separated).
+// Optional AI: configure QIE_PROVIDER=http, QIE_AI_URL, QIE_AI_MODEL,
+// and inject QIE_AI_TOKEN with Jenkins Credentials Binding (if required).
+// Never archive raw evidence, the history database, tokens, or decision input files.
 node('linux') {
     int applicationExit = 0
     int qieExit = 0
+    int reviewExit = 0
+    int benchmarkExit = 0
+    String out = ".qie/build-${env.BUILD_NUMBER}"
     try {
         stage('Application tests') {
             dir('app') {
-                // Configure the existing framework to emit test-results.json.
+                // Preserve the application result, even when intelligence succeeds.
                 applicationExit = sh(returnStatus: true, script: 'npm test')
             }
         }
     } finally {
         stage('Failure intelligence') {
             dir('qie') {
-                // Native TypeScript execution needs no runtime npm install.
-                // BUILD_NUMBER supplies a unique destination within this workspace.
-                qieExit = sh(returnStatus: true, script: '''
-                    node src/cli.ts analyze --format playwright \
-                      --input ../app/test-results.json --config qie.config.json \
-                      --run-id "$BUILD_TAG" --environment qa \
-                      --out ".qie/build-$BUILD_NUMBER"
-                ''')
-                archiveArtifacts artifacts: ".qie/build-${env.BUILD_NUMBER}/*", allowEmptyArchive: true
+                if (!env.QIE_HISTORY_DB || !env.QIE_HISTORY_DB.startsWith('/')) {
+                    error('Configure an absolute, access-controlled QIE_HISTORY_DB')
+                }
+                withEnv(["QIE_OUT=${out}", "QIE_PROVIDER=${env.QIE_PROVIDER ?: 'none'}"]) {
+                    qieExit = sh(returnStatus: true, script: '''
+                        umask 077
+                        node src/cli.ts investigate --format playwright \
+                          --input ../app/test-results.json --config qie.config.json \
+                          --run-id "$BUILD_TAG" --environment qa \
+                          --history "$QIE_HISTORY_DB" --provider "$QIE_PROVIDER" \
+                          --out "$QIE_OUT"
+                    ''')
+                }
+                archiveArtifacts artifacts: "${out}/*", allowEmptyArchive: true, fingerprint: true
             }
         }
     }
-    if (applicationExit != 0) {
-        error("Application tests failed (exit ${applicationExit}); QIE exit ${qieExit}")
+    if (qieExit == 0) {
+        stage('Human review gate') {
+            dir('qie') {
+                withEnv(["QIE_OUT=${out}"]) {
+                    reviewExit = sh(returnStatus: true, script: '''
+                        node src/cli.ts gate --report "$QIE_OUT/report.json" --history "$QIE_HISTORY_DB" > "$QIE_OUT/review-gate.json"
+                    ''')
+                    if (reviewExit == 3) {
+                        if (!env.QIE_APPROVERS?.trim()) { error('No authorized QIE_APPROVERS configured') }
+                        def pending = readJSON(file: "${out}/review-gate.json").pending
+                        timeout(time: 24, unit: 'HOURS') {
+                            for (String findingId : pending) {
+                                if (!(findingId ==~ /finding-[0-9a-f]{24}/)) { error('Invalid finding ID') }
+                                def decision = input(
+                                    message: "Inspect archived QIE report; record evidence-based decision for ${findingId}",
+                                    submitter: env.QIE_APPROVERS, submitterParameter: 'REVIEWER',
+                                    parameters: [
+                                        choice(name: 'DECISION', choices: ['needs-more-evidence','confirm','reject'], description: 'Confirm only after independent verification'),
+                                        choice(name: 'CATEGORY', choices: ['unknown','authentication','locator','assertion','network','timeout','test-data','environment']),
+                                        string(name: 'ROOT_CAUSE', defaultValue: '', description: 'Verified cause (required to confirm; no sensitive evidence)'),
+                                        string(name: 'RATIONALE', defaultValue: '', description: 'Evidence-based decision rationale'),
+                                        string(name: 'REVISION', defaultValue: '0', description: 'Current review revision (0 for first review)')
+                                    ]
+                                )
+                                def decisionFile = "${out}/decision.json"
+                                try {
+                                    writeJSON(file: decisionFile, json: [
+                                        decision: decision.DECISION, reviewer: decision.REVIEWER,
+                                        category: decision.CATEGORY, rootCause: decision.ROOT_CAUSE,
+                                        rationale: decision.RATIONALE, revision: Integer.parseInt(decision.REVISION)
+                                    ])
+                                    withEnv(["QIE_FINDING=${findingId}"]) {
+                                        sh '''
+                                            node src/cli.ts review --report "$QIE_OUT/report.json" \
+                                              --history "$QIE_HISTORY_DB" --finding "$QIE_FINDING" \
+                                              --decision-file "$QIE_OUT/decision.json" --config qie.config.json
+                                        '''
+                                    }
+                                } finally {
+                                    sh 'rm -f "$QIE_OUT/decision.json"'
+                                }
+                            }
+                        }
+                        reviewExit = sh(returnStatus: true, script: '''
+                            node src/cli.ts gate --report "$QIE_OUT/report.json" --history "$QIE_HISTORY_DB" > "$QIE_OUT/review-gate.json"
+                        ''')
+                    }
+                    archiveArtifacts artifacts: "${out}/review-gate.json", allowEmptyArchive: false
+                }
+            }
+        }
     }
-    if (qieExit != 0) {
-        unstable("QIE did not complete (exit ${qieExit}); application tests returned zero")
+    stage('Evaluation smoke gate') {
+        dir('qie') {
+            withEnv(["QIE_OUT=${out}"]) {
+                // Synthetic seed checks plumbing only, never production model accuracy.
+                benchmarkExit = sh(returnStatus: true, script: '''
+                    node src/cli.ts benchmark --input evaluation/golden-seed.json \
+                      --config qie.config.json --out "$QIE_OUT/benchmark.json" \
+                      --min-accuracy 1 --min-coverage 1
+                ''')
+            }
+            archiveArtifacts artifacts: "${out}/benchmark.json", allowEmptyArchive: true
+        }
+    }
+    if (applicationExit != 0) { error("Application tests failed (exit ${applicationExit}); QIE exit ${qieExit}") }
+    if (qieExit != 0 || reviewExit != 0 || benchmarkExit != 0) {
+        error("QIE gate failed: investigation=${qieExit}, review=${reviewExit}, benchmark=${benchmarkExit}")
     }
 }

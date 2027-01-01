@@ -19,6 +19,8 @@ export async function writeBundle(report: Report, destination: string): Promise<
       { type: 'privacy.applied', data: { redactions: report.privacy.redactions, truncations: report.privacy.truncations } },
       { type: 'classification.completed', data: { findings: report.findings.length, unknown: report.summary.unknownFindings } },
       { type: 'clustering.completed', data: { clusters: report.clusters.length } },
+      ...(report.intelligence ? [{ type: 'investigation.completed', data: { investigations: report.intelligence.investigations.length,
+        validAi: report.intelligence.investigations.filter(i=>i.source==='ai').length, requiredReview: report.intelligence.investigations.filter(i=>i.reviewRequired).length } }] : []),
       { type: 'analysis.completed', data: { reportDigest: byteHash(json), htmlDigest: byteHash(html) } }
     ]);
     const auditText = audit.map(e => JSON.stringify(e)).join('\n') + '\n';

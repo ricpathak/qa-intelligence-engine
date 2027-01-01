@@ -7,14 +7,18 @@ import { cluster, fingerprint } from '../clustering/fingerprint.ts';
 import { hash } from '../util/hash.ts';
 export const unexpected = (a: Attempt): boolean => a.status === 'interrupted' || a.status === 'timedOut' ||
   (a.status !== 'skipped' && a.status !== a.expectedStatus);
+export function digestConfig(settings: unknown): string {
+  const originalConfig = parseConfig(settings);
+  return hash({ ...originalConfig,
+    privacy: { ...originalConfig.privacy, literals: [...originalConfig.privacy.literals].sort() },
+    rules: [...originalConfig.rules].sort((a, b) => a.id.localeCompare(b.id, 'en')),
+    ownership: [...originalConfig.ownership].sort((a, b) => a.tag.localeCompare(b.tag, 'en')) });
+}
 export function analyze(raw: unknown, settings: unknown, now = new Date()): Report {
   const input = parseRun(raw), originalConfig = parseConfig(settings), privacy = new Sanitizer(originalConfig.privacy);
   const run = privacy.run(input), config = privacy.value(originalConfig);
   run.attempts.sort((a, b) => a.sourceTestId.localeCompare(b.sourceTestId, 'en') || a.project.localeCompare(b.project, 'en') || a.attempt - b.attempt);
-  const configDigest = hash({ ...originalConfig,
-    privacy: { ...originalConfig.privacy, literals: [...originalConfig.privacy.literals].sort() },
-    rules: [...originalConfig.rules].sort((a, b) => a.id.localeCompare(b.id, 'en')),
-    ownership: [...originalConfig.ownership].sort((a, b) => a.tag.localeCompare(b.tag, 'en')) });
+  const configDigest = digestConfig(originalConfig);
   const analysisId = `analysis-${hash({ run, configDigest, engineVersion: '0.1.0' }).slice(0, 24)}`;
   const groups = new Map<string, Attempt[]>(), seen = new Set<string>();
   for (const a of run.attempts) {

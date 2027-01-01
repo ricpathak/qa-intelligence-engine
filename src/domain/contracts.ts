@@ -45,6 +45,7 @@ export interface Report {
   findings: Finding[]; clusters: Cluster[];
   privacy: { policyVersion: 'v1'; redactions: number; truncations: number; binaryAttachments: 'excluded' };
   warnings: string[];
+  intelligence?: import('../intelligence/contracts.ts').Intelligence;
 }
 declare const sanitized: unique symbol;
 export type SanitizedRun = EvidenceRun & { readonly [sanitized]: true };

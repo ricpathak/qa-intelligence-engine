@@ -1,5 +1,8 @@
 # Implementation backlog and acceptance criteria
 
+> This document preserves the original phase roadmap and contracts. For the implemented opt-in intelligence v1 pilot (including its narrower provider, history, review and benchmark contracts), see [INTELLIGENCE.md](INTELLIGENCE.md). Remaining enterprise architecture and acceptance criteria below are design targets, not completion claims.
+
+
 This is the execution baseline, not a claim that all phases are built. Each story requires a demonstration, relevant checks and documented remaining limits. Estimates depend on pilot evidence, SME availability and enterprise access, so no calendar commitment is assumed.
 
 ## Phase 1 — deterministic evidence foundation
