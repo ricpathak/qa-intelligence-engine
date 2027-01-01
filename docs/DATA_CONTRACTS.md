@@ -1,5 +1,8 @@
 # Repository structure and data contracts
 
+> This document preserves the original phase roadmap and contracts. For the implemented opt-in intelligence v1 pilot (including its narrower provider, history, review and benchmark contracts), see [INTELLIGENCE.md](INTELLIGENCE.md). Remaining enterprise architecture and acceptance criteria below are design targets, not completion claims.
+
+
 ## Repository map
 
 | Location | Responsibility | State |

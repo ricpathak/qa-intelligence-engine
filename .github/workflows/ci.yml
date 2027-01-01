@@ -22,3 +22,5 @@ jobs:
       - run: npm run schemas
       - run: git diff --exit-code -- schemas
       - run: npm run demo
+      - run: node src/cli.ts investigate --input examples/generic-run.json --config qie.config.json --history .qie/history.db --out .qie/investigation
+      - run: node src/cli.ts benchmark --input evaluation/golden-seed.json --config qie.config.json --out .qie/benchmark.json --min-accuracy 1 --min-coverage 1

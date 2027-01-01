@@ -1,9 +1,10 @@
 # QA Intelligence Engine
 
-**QIE** is a standalone, deterministic-first test failure investigation foundation. It groups failure evidence, suggests symptom categories, maps potential business exposure and produces an offline investigation report. AI remains optional. No MCP server or external paid LLM is required.
+**QIE** is a standalone, deterministic-first test failure investigation foundation. It groups failure evidence, suggests symptom categories, maps potential business exposure and produces an offline investigation report. AI-assisted investigation, reviewed historical retrieval and model evaluation are available as an opt-in layer. AI remains optional. No MCP server or external paid LLM is required.
 
 ## Start here
 
+- [Investigation intelligence v1 — AI, RAG, reviews, benchmarking and CI](docs/INTELLIGENCE.md)
 - [Technical architecture and module design](docs/ARCHITECTURE.md)
 - [Repository structure and data contracts](docs/DATA_CONTRACTS.md)
 - [Implementation backlog and acceptance criteria](docs/BACKLOG.md)
@@ -63,6 +64,7 @@ Each new output directory contains `index.html`, `report.json`, `audit.jsonl` an
 | 0 | Analysis succeeded; this does **not** mean the tests passed |
 | 1 | File access, output destination or processing failure |
 | 2 | Invalid arguments, JSON, size budget, schema or duplicate attempt identities |
+| 3 | Review gate blocked or configured benchmark threshold not met |
 
 Evidence is capped at 50 MiB; config at 1 MiB. Input is processed in memory. Existing output directories are rejected; give parallel jobs unique destinations.
 
@@ -70,7 +72,15 @@ Evidence is capped at 50 MiB; config at 1 MiB. Input is processed in memory. Exi
 
 Generic/Playwright/Cucumber collection; strict canonical contracts; baseline text masking; configurable literal rules; conflict handling; conservative clustering; retries and expected outcomes; illustrative tag-based ownership/impact; mandatory-review markers; offline HTML/JSON; audit hashes; synthetic golden seed and behavior/security tests.
 
-**Not implemented:** SQLite persistence, authenticated human review, Copilot investigation-pack export, SecureGPT/local model calls, causal validators, Jira drafts/publication, interactive dashboard, production prediction or healing. Interfaces and design/backlog are supplied for incremental implementation. The Jenkins template is a starting example, not a tested connection to your Jenkins instance.
+**Investigation intelligence v1:** optional structured AI RCA via an explicitly configured approved HTTP provider, bounded local SQLite retrieval from human-confirmed cases, related-cluster suggestions, heuristic confidence, checksummed review ledger, review completeness gate, output validation and baseline/model category-label benchmark. See [the walkthrough](docs/INTELLIGENCE.md).
+
+```bash
+node src/cli.ts investigate --input examples/generic-run.json --config qie.config.json --history .qie/history.db --out .qie/investigation
+node src/cli.ts gate --report .qie/investigation/report.json --history .qie/history.db
+node src/cli.ts benchmark --input evaluation/golden-seed.json --config qie.config.json --out .qie/benchmark.json --min-accuracy 1 --min-coverage 1
+```
+
+**Not implemented:** authenticated standalone reviewer service/SSO, multi-host history, semantic causal verification, vector embeddings, calibrated confidence, automated issue publication or healing. The HTTP adapter is OpenAI-compatible; SecureGPT-specific protocol compatibility and real Jenkins execution must be verified. The synthetic benchmark is not proof of production model accuracy.
 
 All categories are suspected symptoms and all clusters are unvalidated. Critical results remain pending review. Business exposure comes from illustrative metadata; it is not proof of customer impact. No external actions are performed.
 
@@ -80,4 +90,4 @@ All categories are suspected symptoms and all clusters are unvalidated. Critical
 
 The baseline masker does not detect every English/Japanese name, address or business identifier. Do not process sensitive evidence until organization-specific privacy canaries and handling policies are validated. Source-ID hashes are correlation identifiers, not guaranteed anonymization. Raw evidence remains under the originating test system's controls.
 
-The next increment is validated real-report compatibility, then scoped SQLite history with an append-only human review ledger. See the backlog for release gates.
+The next increment is a pilot with approved real-report compatibility, independently reviewed holdout data, privacy validation and authenticated governance. See the backlog for release gates.

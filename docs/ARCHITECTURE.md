@@ -1,5 +1,8 @@
 # QIE technical architecture
 
+> This document preserves the original phase roadmap and contracts. For the implemented opt-in intelligence v1 pilot (including its narrower provider, history, review and benchmark contracts), see [INTELLIGENCE.md](INTELLIGENCE.md). Remaining enterprise architecture and acceptance criteria below are design targets, not completion claims.
+
+
 Baseline: 0.1.0, 30 November 2026. A deterministic Phase 1 foundation is implemented; later-phase designs are explicitly identified below.
 
 ## Purpose and principles

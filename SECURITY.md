@@ -1,6 +1,6 @@
 # Security boundaries
 
-0.1.0 is an initial deterministic foundation, not a certified enterprise deployment. There are no outbound provider/Jira calls, automatic healing or external workflow actions. All findings are provisional; mandatory human-review markers do not constitute an authenticated approval system.
+0.1.0 is an initial deterministic foundation, not a certified enterprise deployment. By default there are no outbound calls. The optional explicit HTTP provider sends bounded sanitized text to a user-configured endpoint only; use only approved endpoints after privacy validation. There are no Jira calls, automatic healing or external workflow actions. All findings are provisional; the local append-only SQLite review ledger provides revision checks and report binding, not a standalone authenticated approval system. The Jenkins example uses controller-authenticated submitter identities. See [investigation security constraints](docs/INTELLIGENCE.md#operational-limitations).
 
 The repository contains only synthetic examples. Baseline text masking cannot identify all private text, Japanese/English names, addresses or domain-specific identifiers. Before sensitive use, validate producer suppression, organization canaries, config handling, access/retention and every export channel. Screenshots, traces and binary attachments are excluded.
 
